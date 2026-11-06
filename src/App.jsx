@@ -72,6 +72,8 @@ import TikTokLiveBadge from "./components/TikTokLiveBadge";
 import PersonalDataVault from "./components/PersonalDataVault";
 import LandSaleWidget from './components/LandSaleModal';   
 
+import { Analytics } from '@vercel/analytics/react';
+
 const CameraOverlay = lazy(() => import("./components/CameraOverlay"));
 const TimelineGallery = lazy(() => import('./components/TimelineGallery'));
 const StopMotionScene = lazy(() => import("./components/StopMotionScene"));
@@ -327,6 +329,11 @@ useEffect(() => {
                   100% { opacity: 0; filter: blur(20px); transform: scale(0.95); }
                 }
             `}</style>
+
+            <div>
+      <Analytics />
+    </div>
+    
 
             <ThemeBuilder></ThemeBuilder>
       

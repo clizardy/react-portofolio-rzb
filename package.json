@@ -16,6 +16,7 @@
     "@iconify/react": "^6.0.2",
     "@motionone/utils": "^10.18.0",
     "@tailwindcss/vite": "^4.0.9",
+    "@vercel/analytics": "^2.0.1",
     "baseline-browser-mapping": "^2.9.11",
     "caniuse-lite": "^1.0.30001762",
     "exifr": "^7.1.3",
