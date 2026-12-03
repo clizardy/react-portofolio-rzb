@@ -6,7 +6,7 @@ import { TypeAnimation } from 'react-type-animation';
 import TechStackWidget from "./TechStackWidget";
 import DynamicGreeting from "./DynamicGreeting";
 
-import bgDesktop from "../assets/welcome-desktop.jpeg";
+import bgDesktop from "../assets/welcome-desktop.JPEG";
 import bgMobile from "../assets/welcome-mobile.jpg";
 
 const WelcomeScreen = ({ onEnter, lang }) => {
