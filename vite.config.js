@@ -1,11 +1,9 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 
 export default defineConfig({
-  // Letakkan assetsInclude di sini
-  assetsInclude: ['**/*.JPG'], 
-  
+  assetsInclude: ['**/*.JPEG', '**/*.JPG', '**/*.PNG'],
   plugins: [
     react(),
     ViteImageOptimizer({
@@ -28,9 +26,9 @@ export default defineConfig({
         manualChunks: {
           vendor: ['react', 'react-dom', 'framer-motion'],
           animations: ['react-tilt', 'react-type-animation'],
-          ui: ['react-icons', 'lucide-react']
+          ui: ['react-icons', 'lucide-react'],
         },
       },
     },
   },
-})
+});

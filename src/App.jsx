@@ -67,12 +67,12 @@ import DroneGame from "./components/DroneGame";
 import GlimpseOfMe from "./components/GlimpseOfMe";
 import MusicPlayerWidget from "./components/MusicPlayerWidget";
 import LifeArchivePipeline from "./components/LifeArchivePipeline";
-import EpsilonToast from "./components/EpsilonToast";
+import TheBeminorToast from "./components/TheBeminorToast";
 import TikTokLiveBadge from "./components/TikTokLiveBadge";
 import PersonalDataVault from "./components/PersonalDataVault";
-import LandSaleWidget from './components/LandSaleModal';   
+import SajivaPromoWidget from './components/SajivaPromoWidget';
 
-import { Analytics } from '@vercel/analytics/react';
+    import { Analytics } from '@vercel/analytics/react';
 
 const CameraOverlay = lazy(() => import("./components/CameraOverlay"));
 const TimelineGallery = lazy(() => import('./components/TimelineGallery'));
@@ -100,7 +100,7 @@ const PortfolioContent = () => {
     const [isPlayerOpen, setIsPlayerOpen] = useState(false);
     const [showPlayer, setShowPlayer] = useState(false);
     const [isProjectCalculatorOpen, setIsProjectCalculatorOpen] = useState(false);
-    const [showEpsilonToast, setShowEpsilonToast] = useState(false);
+    const [showTheBeminorToast, setShowTheBeminorToast] = useState(false);
     const [isLandModalOpen, setIsLandModalOpen] = useState(false);
 
     const [theme, setTheme] = useState(localStorage.getItem("theme") || "dark");
@@ -159,11 +159,11 @@ const PortfolioContent = () => {
 
     useEffect(() => {
         const timer = setTimeout(() => {
-            setShowEpsilonToast(true);
+            setShowTheBeminorToast(true);
         }, 10000);
 
         const autoClose = setTimeout(() => {
-            setShowEpsilonToast(false);
+            setShowTheBeminorToast(false);
         }, 40000);
 
         return () => {
@@ -363,12 +363,12 @@ useEffect(() => {
                     {showWelcome && (<WelcomeScreen onEnter={() => setShowWelcome(false)} lang={lang} />)}
                 </AnimatePresence>
 
-                {showEpsilonToast && (
-                    <EpsilonToast 
+                {showTheBeminorToast && (
+                    <TheBeminorToast 
                         title="EPSILON PROJECT: is on the way!"
                         message="Join the Epsilon Project and be part of an exclusive creative & futuristic Gen-Z community!"
                         link="https://forms.gle/A6kvCKFDebg43ZQy5" 
-                        onClose={() => setShowEpsilonToast(false)}
+                        onClose={() => setShowTheBeminorToast(false)}
                     />
                 )}
 
@@ -416,7 +416,7 @@ useEffect(() => {
                         />
                         {/* FLOATING STICKY WIDGET (Melayang Ringan di Kiri Bawah) */}
       <div className="fixed bottom-6 left-6 z-[9999]">
-    <LandSaleWidget
+    <SajivaPromoWidget
         lang={lang}
         theme={theme}
         onOpenDetails={() => setIsLandModalOpen(true)}

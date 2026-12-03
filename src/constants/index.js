@@ -6,6 +6,7 @@ import project2 from "../assets/projects/project-2.webp";
 import project3 from "../assets/projects/project-3.webp";
 import webdev1 from "../assets/webdev1.jpg";
 import thebeminor from "../assets/thebeminor.jpg";
+import gudeg from "../assets/gudeg.PNG";
 
 export const HERO_CONTENT = `Hi, I'm Ronald! A tech enthusiast with a creative soul.
 
@@ -85,22 +86,22 @@ export const PROJECTS = [
     },
     technologies: ["Music Production", "Sound Design", "Ableton Live", "Logic Pro"],
     category: "On Going",
-    date: "2025 - PRESENT",
+    date: "2026 - PRESENT",
     instagram: "https://www.instagram.com/the_beminor",
     link: "https://linktr.ee/thebeminor2026",
   },
-  {
-    title: "Epsilon Project",
-    image: "wait for image import",
+{
+    title: "SAJIVA",
+    image: gudeg,
     description: {
-      en: "A pioneering initiative focused on building an integrated automation ecosystem. This project involves developing a digital laboratory environment that bridges hardware and software, designed to streamline complex research workflows and data analysis.",
-      id: "Inisiatif pelopor yang berfokus pada pembangunan ekosistem otomasi terintegrasi. Proyek ini melibatkan pengembangan lingkungan laboratorium digital yang menjembatani perangkat keras dan lunak, dirancang untuk menyederhanakan alur kerja riset yang kompleks dan analisis data."
+      en: "A live web-based culinary ordering platform and admin dashboard built for SAJIVA, an authentic Magelang kendil gudeg brand. Engineered with a frictionless guest checkout flow, daily batch quota management, interactive user guidance popups, and real-time store availability controls.",
+      id: "Platform pemesanan kuliner berbasis web dan dasbor admin yang telah beroperasi penuh untuk SAJIVA, jenama gudeg kendil autentik asal Magelang. Dirancang dengan alur guest checkout tanpa hambatan, pengaturan kuota kloter harian, notifikasi panduan interaktif, serta kontrol status buka-tutup toko secara real-time."
     },
-    technologies: ["IoT Integration", "React.js", "Data Visualization", "Automation"],
+    technologies: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "Vercel"],
     category: "On Going",
     date: "2026 - PRESENT",
-    instagram: "https://www.instagram.com/epsilonproject.id",
-    link: "https://forms.gle/A6kvCKFDebg43ZQy5",
+    instagram: "https://www.instagram.com/dapur.sajiva",
+    link: "https://sajiva.vercel.app",
   },
   {
     title: "SD Negeri Rejowinangun Selatan 1",
