@@ -15,7 +15,7 @@ import aboutImg6 from "../assets/foto-lain-5.jpg";
 import aboutImg7 from "../assets/foto-lain-6.jpg"; // Reuse the first image for variety
 import aboutImg8 from "../assets/foto-lain-7.jpg"; // Reuse the second image for variety
 import aboutImg9 from "../assets/foto-lain-8.jpg"; // Reuse the third image for variety
-import aboutImg10 from "../assets/foto-lain-9.jpeg"; // Reuse the fourth image for variety
+import aboutImg10 from "../assets/foto-lain-9.JPEG"; // Reuse the fourth image for variety
 
 
 // --- KONFIGURASI STATUS ANDA ---
