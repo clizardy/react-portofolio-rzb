@@ -156,7 +156,7 @@ const ProjectCard = ({ project, lang, setSelectedImage, setSelectedVideo }) => {
                 ? "ring-2 ring-amber-500/50 dark:ring-cyan-500/50 shadow-[0_0_15px_rgba(245,158,11,0.2)]"
                 : ""
             } bg-neutral-200 dark:bg-neutral-800 ${
-              isCrop16x9 ? "aspect-video" : "h-auto"
+              isCrop16x9 ? "aspect-video" : !imageLoaded ? "min-h-[200px]" : "h-auto"
             }`}
             onClick={handleCardClick}
           >
@@ -170,6 +170,9 @@ const ProjectCard = ({ project, lang, setSelectedImage, setSelectedVideo }) => {
                 isCrop16x9 ? "h-full object-cover object-center" : "h-auto"
               }`}
             />
+            {!imageLoaded && (
+              <div className="absolute inset-0 z-20 bg-neutral-300 dark:bg-neutral-800 animate-pulse" />
+            )}
             {videoID && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/20">
                 <FaPlay className="text-white text-3xl opacity-80" />
@@ -192,7 +195,7 @@ const ProjectCard = ({ project, lang, setSelectedImage, setSelectedVideo }) => {
                   : isHovered
                   ? "border-amber-500/70 dark:border-cyan-400/70"
                   : "border-black/10 dark:border-white/10"
-              } ${isCrop16x9 ? "aspect-video" : ""}`}
+              } ${isCrop16x9 ? "aspect-video" : !imageLoaded ? "min-h-[210px]" : ""}`}
               onClick={handleCardClick}
             >
               <img
@@ -472,7 +475,7 @@ const Projects = ({ lang }) => {
                    bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] 
                    from-indigo-300/20 via-purple-300/10 to-transparent 
                    dark:from-indigo-800/30 dark:via-purple-900/10 dark:to-transparent
-                   blur-[150px] rounded-full pointer-events-none z-0"
+                   blur-3xl md:blur-[150px] rounded-full pointer-events-none z-0"
       ></div>
 
       <motion.h2
@@ -493,7 +496,8 @@ const Projects = ({ lang }) => {
             flex items-center gap-2 
             overflow-x-auto py-2 px-2 
             justify-start md:justify-center 
-            bg-white/40 dark:bg-black/40 backdrop-blur-xl
+            bg-white/75 dark:bg-black/75 md:bg-white/40 md:dark:bg-black/40 
+            backdrop-blur-md md:backdrop-blur-xl
             border border-black/10 dark:border-white/20
             rounded-full 
             shadow-[0_8px_32px_0_rgba(31,38,135,0.07)]

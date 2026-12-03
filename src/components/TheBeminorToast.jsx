@@ -178,12 +178,10 @@ const TheBeminorToast = ({
               '--bx': '50%',
               '--by': '30%',
               backgroundColor: 'rgba(10, 15, 22, 0.96)',
-              backdropFilter: 'blur(22px) saturate(155%)',
-              WebkitBackdropFilter: 'blur(22px) saturate(155%)',
               boxShadow:
                 '0 22px 60px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(45, 212, 191, 0.2)',
             }}
-            className="relative overflow-hidden rounded-[22px] bg-[#0A0F16] p-4 md:p-5 text-white"
+            className="relative overflow-hidden rounded-[22px] bg-[#0A0F16] backdrop-blur-md md:backdrop-blur-xl p-4 md:p-5 text-white"
           >
             {/* Top Teal-to-Cyan Accent Line */}
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-teal-400/80 to-cyan-400/80" />

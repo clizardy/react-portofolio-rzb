@@ -6,8 +6,8 @@ import { TypeAnimation } from 'react-type-animation';
 import TechStackWidget from "./TechStackWidget";
 import DynamicGreeting from "./DynamicGreeting";
 
-import bgDesktop from "../assets/welcome-desktop.JPEG";
-import bgMobile from "../assets/welcome-mobile.jpg";
+import bgDesktop from "../assets/welcome-desktop.webp";
+import bgMobile from "../assets/welcome-mobile.webp";
 
 const WelcomeScreen = ({ onEnter, lang }) => {
   const [progress, setProgress] = useState(0);
@@ -70,30 +70,32 @@ const WelcomeScreen = ({ onEnter, lang }) => {
       }}
     >
       {/* ======================= BACKGROUND AREA (CINEMATIC) ======================= */}
-
-      {/* 1. GAMBAR MOBILE (Portrait - Brightness diturunkan agar teks kontras) */}
-      <div className="absolute inset-0 z-0 md:hidden pointer-events-none">
-        <motion.img
-          initial={{ scale: 1 }}
-          animate={{ scale: 1.05 }}
-          transition={{ duration: 8, ease: "easeOut" }}
-          src={bgMobile}
-          alt="Background Mobile"
-          className="w-full h-full object-cover opacity-55 brightness-75"
-        />
-      </div>
-
-      {/* 2. GAMBAR DESKTOP (Landscape - Brightness dinaikkan agar lebih terang) */}
-      <div className="absolute inset-0 z-0 hidden md:block pointer-events-none">
-        <motion.img
-          initial={{ scale: 1 }}
-          animate={{ scale: 1.05 }}
-          transition={{ duration: 10, ease: "easeOut" }}
-          src={bgDesktop}
-          alt="Background Desktop"
-          className="w-full h-full object-cover opacity-55 brightness-125 contrast-105"
-        />
-      </div>
+      {/* 1. ADAPTIVE BACKGROUND IMAGE */}
+      {!isDesktop ? (
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <motion.img
+            initial={{ scale: 1 }}
+            animate={{ scale: 1.05 }}
+            transition={{ duration: 8, ease: "easeOut" }}
+            src={bgMobile}
+            alt="Background Mobile"
+            fetchPriority="high"
+            className="w-full h-full object-cover opacity-55 brightness-75"
+          />
+        </div>
+      ) : (
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <motion.img
+            initial={{ scale: 1 }}
+            animate={{ scale: 1.05 }}
+            transition={{ duration: 10, ease: "easeOut" }}
+            src={bgDesktop}
+            alt="Background Desktop"
+            fetchPriority="high"
+            className="w-full h-full object-cover opacity-55 brightness-125 contrast-105"
+          />
+        </div>
+      )}
 
       {/* 3. ADAPTIVE GRADIENT OVERLAY */}
       <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-black/45 via-black/15 to-black/55 md:from-black/20 md:via-transparent md:to-black/30" />
@@ -162,7 +164,7 @@ const WelcomeScreen = ({ onEnter, lang }) => {
           variants={textVariants}
           initial="hidden"
           animate="visible"
-          className="text-4xl md:text-7xl lg:text-8xl font-thin tracking-tighter mb-6 leading-tight"
+          className="min-h-[88px] md:min-h-[168px] flex items-center justify-center text-4xl md:text-7xl lg:text-8xl font-thin tracking-tighter mb-6 leading-tight"
         >
           <OklchGradientText>Ronald Zuni Bachtiar</OklchGradientText>
         </motion.h1>

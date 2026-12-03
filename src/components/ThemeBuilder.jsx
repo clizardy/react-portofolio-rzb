@@ -182,6 +182,7 @@ const ThemeBuilder = () => {
           onClick={() => setIsOpen(!isOpen)}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
+          aria-label="Theme Builder Toggle"
           className="relative w-12 h-12 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.3)] dark:bg-black/20 bg-white/30 backdrop-blur-md border border-white/15 group overflow-hidden"
         >
           <div 
