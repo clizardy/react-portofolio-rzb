@@ -37,8 +37,12 @@ const BottomDock = ({ onMenuClick, onShareClick, isPlaying, onMusicClick }) => {
           <div className="glass-dock px-4">
 
             {/* --- Tombol Contact --- */}
-            <button onClick={() => scrollTo('contact')} className="dock-item group">
-              <FaPhoneAlt />
+            <button 
+              onClick={() => scrollTo('contact')} 
+              className="dock-item group"
+              aria-label="Scroll to Contact"
+            >
+              <FaPhoneAlt aria-hidden="true" />
               <span className="dock-label">Contact</span>
             </button>
 
@@ -46,25 +50,30 @@ const BottomDock = ({ onMenuClick, onShareClick, isPlaying, onMusicClick }) => {
             <button 
               onClick={onMusicClick} 
               className={`dock-item group relative transition-colors cursor-pointer ${isPlaying ? 'text-green-400' : ''}`}
+              aria-label={isPlaying ? "Pause Music" : "Play Music"}
             >
               {isPlaying ? (
                   <div className="relative">
-                      <FaMusic className="animate-spin-slow" />
+                      <FaMusic className="animate-spin-slow" aria-hidden="true" />
                       <span className="absolute -top-1 -right-1 flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                       </span>
                   </div>
               ) : (
-                  <FaMusic />
+                  <FaMusic aria-hidden="true" />
               )}
               <span className="dock-label">Music</span>
             </button>
 
             {/* --- Tombol Menu (Main Action) --- */}
             <div className="dock-item main-action">
-              <button onClick={onMenuClick} className="action-btn cursor-pointer">
-                <i className="ri-menu-4-line text-xl"></i>
+              <button 
+                onClick={onMenuClick} 
+                className="action-btn cursor-pointer"
+                aria-label="Open Sidebar Menu"
+              >
+                <i className="ri-menu-4-line text-xl" aria-hidden="true"></i>
                 <span className="dock-label font-bold text-amber-400">Menu</span>
               </button>
             </div>
@@ -73,9 +82,10 @@ const BottomDock = ({ onMenuClick, onShareClick, isPlaying, onMusicClick }) => {
             <button 
               onClick={() => setShowJobs(true)} 
               className="dock-item group relative cursor-pointer"
+              aria-label="Open Work OS"
             >
               <div className="relative">
-                <FaBriefcase className="text-amber-400 text-2xl drop-shadow-[0_0_8px_rgba(251,191,36,0.5)] transition-all group-hover:scale-110" />
+                <FaBriefcase className="text-amber-400 text-2xl drop-shadow-[0_0_8px_rgba(251,191,36,0.5)] transition-all group-hover:scale-110" aria-hidden="true" />
                 <span className="absolute -top-0 -right-0.5 flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500 border border-black/30"></span>
@@ -85,8 +95,12 @@ const BottomDock = ({ onMenuClick, onShareClick, isPlaying, onMusicClick }) => {
             </button>
 
             {/* --- Tombol Projects --- */}
-            <button onClick={() => scrollTo('projects')} className="dock-item group">
-              <FaFolderOpen />
+            <button 
+              onClick={() => scrollTo('projects')} 
+              className="dock-item group"
+              aria-label="Scroll to Projects"
+            >
+              <FaFolderOpen aria-hidden="true" />
               <span className="dock-label">Projects</span>
             </button>
 

@@ -15,6 +15,7 @@ export default defineConfig({
   ],
   build: {
     minify: 'terser',
+    sourcemap: 'hidden',
     terserOptions: {
       compress: {
         drop_console: true,
