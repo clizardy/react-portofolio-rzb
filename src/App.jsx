@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, useCallback, lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import { Toaster, toast } from "react-hot-toast";
 import { AnimatePresence } from "framer-motion";
@@ -281,7 +281,9 @@ const PortfolioContent = () => {
     });
   };
 
-  const handleLoadComplete = () => setIsLoading(false);
+    const handleLoadComplete = useCallback(() => {
+    setIsLoading(false);
+    }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 700);
@@ -338,10 +340,18 @@ const PortfolioContent = () => {
       <ThemeBuilder />
 
       <AnimatePresence mode="wait">
-        {isLoading && (
-          <Preloader key="preloader" onComplete={handleLoadComplete} />
+        {isLoading ? (
+            <Preloader key="preloader" onComplete={handleLoadComplete} />
+        ) : (
+            showWelcome && (
+            <WelcomeScreen
+                key="welcome-screen"
+                onEnter={() => setShowWelcome(false)}
+                lang={lang}
+            />
+            )
         )}
-      </AnimatePresence>
+        </AnimatePresence>
 
       <CommandPalette
         theme={theme}

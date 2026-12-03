@@ -64,7 +64,7 @@ const Preloader = ({ onComplete }) => {
       variants={slideUp}
       initial="initial"
       exit="exit"
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-between bg-neutral-950 text-white px-8 py-10 overflow-hidden cursor-wait"
+      className="fixed inset-0 z-[10000] flex flex-col items-center justify-between bg-neutral-950 text-white px-8 py-10 overflow-hidden cursor-wait"
     >
       
       {/* 1. BAGIAN ATAS: STATUS TAHUN */}
